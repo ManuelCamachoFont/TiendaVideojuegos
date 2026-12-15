@@ -29,9 +29,16 @@ public class Principal {
 
             MintLookAndFeel.setCurrentTheme(props);
 			UIManager.setLookAndFeel("com.jtattoo.plaf.mint.MintLookAndFeel");
+			
 			Vista vista = new Vista();
 			Modelo modelo = new Modelo();
 			new Controlador(vista, modelo);
+			Utilidades.guardarLog("INFO", Utilidades.formatearTexto(
+					"INFO",
+					Principal.class.getSimpleName(),
+					null,
+					"Inicio de la aplicación"
+					));
 		}
 		catch(Exception e) {
 			Utilidades.guardarLog("ERROR", Utilidades.formatearTexto(

@@ -70,5 +70,12 @@ public class Videojuego {
 		this.precio = precio;
 	}
 	
+	@Override
+	public String toString()
+	{
+		return "Videojuego [idVideojuego=" + idVideojuego + ", titulo=" + titulo + ", plataforma=" + plataforma
+				+ ", precio=" + precio + "]";
+	}
+	
 	
 }
