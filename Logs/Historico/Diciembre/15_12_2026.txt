@@ -18,3 +18,10 @@
 [15/12/2026 12:01:36] [DAM] [INFO] [Principal] [-] Inicio de la aplicación
 [15/12/2026 12:03:39] [DAM] [INFO] [Principal] [-] Inicio de la aplicación
 [15/12/2026 12:05:13] [DAM] [INFO] [Principal] [-] Inicio de la aplicación
+[15/12/2026 12:14:55] [DAM] [INFO] [Principal] [-] Inicio de la aplicación
+[15/12/2026 12:19:11] [DAM] [INFO] [Principal] [-] Inicio de la aplicación
+[15/12/2026 12:20:44] [DAM] [INFO] [Principal] [-] Inicio de la aplicación
+[15/12/2026 12:30:41] [DAM] [INFO] [Principal] [-] Inicio de la aplicación
+[15/12/2026 12:31:43] [DAM] [INFO] [Principal] [-] Inicio de la aplicación
+[15/12/2026 12:40:20] [DAM] [INFO] [Principal] [-] Inicio de la aplicación
+[15/12/2026 12:40:55] [DAM] [INFO] [Principal] [-] Inicio de la aplicación

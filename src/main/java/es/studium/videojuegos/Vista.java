@@ -11,12 +11,14 @@ import java.awt.Font;
 import java.awt.Graphics2D;
 import java.awt.GridBagLayout;
 import java.awt.GridLayout;
-import java.awt.Image;
+import java.awt.RenderingHints;
 import java.awt.event.ActionListener;
 import java.awt.image.BufferedImage;
+import java.io.IOException;
 import java.net.URL;
 import java.util.List;
 
+import javax.imageio.ImageIO;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
@@ -53,8 +55,6 @@ public class Vista {
 	private JTextField txtTitulo = new JTextField(20);
 	private JTextField txtPlataforma = new JTextField(20);
 	private JTextField txtPrecio = new JTextField(20);
-	private JTextField txtDni = new JTextField(20);
-	private JTextField txtClave = new JTextField(20);
 	private JButton btnGuardar = crearBoton("Registrar", "guardar.png");
 	private JButton btnVolverRegistro = crearBoton("Volver", "volver.png");
 
@@ -270,8 +270,6 @@ public class Vista {
 		txtTitulo.setText("");
 		txtPlataforma.setText("");
 		txtPrecio.setText("");
-		txtDni.setText("");
-		txtClave.setText("");
 	}
 
 	public Videojuego getVideojuegoFormulario() {
@@ -321,26 +319,36 @@ public class Vista {
 	}
 
 	private ImageIcon cargarImagen(String nombre, int ancho, int alto, int opacidad) {
-	    URL ruta = getClass().getClassLoader().getResource("imagenes/" + nombre);
-	    if (ruta == null) {
-	        System.err.println("No se encontró la imagen: " + nombre);
-	        return null;
-	    }
-	    ImageIcon iconOriginal = new ImageIcon(ruta);
-	    Image imagenEscalada = iconOriginal.getImage().getScaledInstance(ancho, alto, Image.SCALE_SMOOTH);
-
-	    BufferedImage imagenOscura = new BufferedImage(ancho, alto, BufferedImage.TYPE_INT_ARGB);
-	    Graphics2D g2d = imagenOscura.createGraphics();
-
-	    g2d.drawImage(imagenEscalada, 0, 0, null);
-
-	    g2d.setColor(new Color(0, 0, 0, Math.min(255, Math.max(0, opacidad))));
-	    g2d.fillRect(0, 0, ancho, alto);
-
-	    g2d.dispose();
-
-	    return new ImageIcon(imagenOscura);
-	}
+	     URL ruta = getClass().getClassLoader().getResource("imagenes/" + nombre);
+	     if (ruta == null) {
+	    	 Utilidades.guardarLog("ERROR", Utilidades.formatearTexto(
+						"ERROR",
+						Principal.class.getSimpleName(),
+						null,
+						"No se encontró la imagen: " +  nombre
+						));
+	         return null;
+	     }
+	     try {
+	         BufferedImage original = ImageIO.read(ruta);
+	         BufferedImage resultado = new BufferedImage(ancho, alto, BufferedImage.TYPE_INT_ARGB);
+	         Graphics2D g2d = resultado.createGraphics();
+	         g2d.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+	         g2d.drawImage(original, 0, 0, ancho, alto, null);
+	         g2d.setColor(new Color(0, 0, 0, opacidad));
+	         g2d.fillRect(0, 0, ancho, alto);
+	         g2d.dispose();
+	         return new ImageIcon(resultado);
+	     } catch (IOException e) {
+	    	 Utilidades.guardarLog("ERROR", Utilidades.formatearTexto(
+						"ERROR",
+						Principal.class.getSimpleName(),
+						null,
+						"Error leyendo la imagen: " + nombre + " - " + e.getMessage()
+						));
+	         return null;
+	     }
+	 }
 
 	public JFrame getVentana() {
 		return ventana;
