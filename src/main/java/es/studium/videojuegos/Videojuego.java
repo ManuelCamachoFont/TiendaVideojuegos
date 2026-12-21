@@ -1,5 +1,7 @@
 package es.studium.videojuegos;
 
+import java.math.BigDecimal;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -13,25 +15,26 @@ public class Videojuego {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@Column(name = "idVideojuego")
 	private int idVideojuego;
-	
-	@Column(name = "titulo")
+
+	@Column(name = "titulo", length = 100, nullable = false)
 	private String titulo;
-	
-	@Column(name = "plataforma")
+
+	@Column(name = "plataforma", length = 45, nullable = false)
 	private String plataforma;
-	
-	@Column(name = "precio")
-	private double precio;
-	
+
+	@Column(name = "precio", precision = 6, scale = 2, nullable = false)
+	private BigDecimal precio;
+
 	public Videojuego() {
 		this.idVideojuego = 0;
 		this.titulo = "";
 		this.plataforma = "";
-		this.precio = 0;
+		this.precio = BigDecimal.ZERO;
 	}
-	
-	public Videojuego(int idVideojuego, String titulo, String plataforma, double precio) {
+
+	public Videojuego(int idVideojuego, String titulo, String plataforma, BigDecimal precio) {
 		this.idVideojuego = idVideojuego;
 		this.titulo = titulo;
 		this.plataforma = plataforma;
@@ -62,20 +65,18 @@ public class Videojuego {
 		this.plataforma = plataforma;
 	}
 
-	public double getPrecio() {
+	public BigDecimal getPrecio() {
 		return precio;
 	}
 
-	public void setPrecio(double precio) {
+	public void setPrecio(BigDecimal precio) {
 		this.precio = precio;
 	}
-	
+
 	@Override
 	public String toString()
 	{
 		return "Videojuego [idVideojuego=" + idVideojuego + ", titulo=" + titulo + ", plataforma=" + plataforma
-				+ ", precio=" + precio + "]";
+				+ ", precio=" + (precio == null ? "null" : precio.toPlainString()) + "]";
 	}
-	
-	
 }

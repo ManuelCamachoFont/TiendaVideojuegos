@@ -12,7 +12,11 @@ import java.util.Locale;
 
 public class Utilidades {
 
-	public static String formatearTexto (String nivel, String clase, Videojuego videojuego, String texto) {
+	public static void registrar(String nivel, String clase, Videojuego videojuego, String texto) {
+		guardarLog(nivel, formatearTexto(nivel, clase, videojuego, texto));
+	}
+
+	private static String formatearTexto(String nivel, String clase, Videojuego videojuego, String texto) {
 		LocalDateTime timestamp = LocalDateTime.now();
 		DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
 		String usuario = System.getProperty("user.name");
@@ -23,7 +27,7 @@ public class Utilidades {
 		return "[" + timestamp.format(formato) + "] [" + usuario + "] [" + nivel + "] [" + clase + "] [" + titulo + "] " + texto;
 	}
 
-	public static void guardarLog(String nivel, String textoFormateado) {
+	private static void guardarLog(String nivel, String textoFormateado) {
 		try {
 			LocalDateTime timestamp = LocalDateTime.now();
 			DateTimeFormatter formatoMes = DateTimeFormatter.ofPattern("MMMM", Locale.forLanguageTag("es"));

@@ -1,0 +1,7 @@
+[21/12/2026 21:50:43] [Manuel] [INFO] [Principal] [-] Inicio de la aplicación
+[21/12/2026 22:34:35] [Manuel] [INFO] [VideojuegosManager] [Elden Ring] Videojuego registrado con id 4
+[21/12/2026 22:36:39] [Manuel] [INFO] [VideojuegosManager] [Elden Ring] Videojuego eliminado con id 4
+[21/12/2026 22:38:44] [Manuel] [INFO] [VideojuegosManager] [The Legend of Link] Videojuego registrado con id 5
+[21/12/2026 22:39:09] [Manuel] [INFO] [VideojuegosManager] [The Legend of Zelda] Videojuego modificado con id 5
+[21/12/2026 22:41:16] [Manuel] [INFO] [VideojuegosManager] [The Legend of Zelda] Videojuego eliminado con id 5
+[21/12/2026 23:02:17] [Manuel] [INFO] [Controlador] [-] Cierre de la aplicación
