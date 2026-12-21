@@ -7,12 +7,12 @@ CREATE TABLE videojuegos(
 	idVideojuego INT AUTO_INCREMENT,
     titulo VARCHAR(100) NOT NULL,
     plataforma VARCHAR(45) NOT NULL,
-    precio DECIMAL(4,2) NOT NULL,
+    precio DECIMAL(6,2) NOT NULL,
     PRIMARY KEY (idVideojuego)
 );
 -- CREAR USUARIO
 CREATE USER 'adminTienda'@'localhost' IDENTIFIED BY 'Studium2025';
 
-GRANT SELECT, CREATE, UPDATE, DELETE ON tienda_videojuegos.* TO 'adminTienda'@'localhost';
+GRANT SELECT, INSERT, UPDATE, DELETE ON tienda_videojuegos.* TO 'adminTienda'@'localhost';
 
 FLUSH PRIVILEGES;
